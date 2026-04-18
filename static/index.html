@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Waves — AI Podcast</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div id="app">
+
+  <!-- ── Header ──────────────────────────────────────────── -->
+  <header id="header">
+    <div class="logo">NEURAL<span>WAVES</span></div>
+
+    <div id="on-air">
+      <div class="dot"></div>
+      ON AIR
+    </div>
+
+    <div class="header-right">
+      <div id="status-text">LIVE BROADCAST</div>
+      <div id="viewer-count">◈ 1,337 VIEWERS</div>
+      <div id="conn-badge">OFFLINE</div>
+    </div>
+  </header>
+
+  <!-- ── Studio (full width) ─────────────────────────────── -->
+  <main id="studio">
+    <div id="stage">
+      <!-- Speaking glow overlays -->
+      <div class="speaker-glow" id="glow-alex"></div>
+      <div class="speaker-glow" id="glow-sara"></div>
+
+      <!-- Speech bubbles fixed at top of stage -->
+      <div class="bubble" id="bubble-alex" data-speaker="ALEX"></div>
+      <div class="bubble" id="bubble-sara" data-speaker="SARA"></div>
+
+      <!-- Alex (Male) -->
+      <div class="character-wrap" id="wrap-alex">
+        <div class="mic-head"></div>
+        <div class="mic-stand"></div>
+        <canvas class="character-canvas" id="canvas-alex" width="64" height="100"></canvas>
+        <div class="character-name alex">ALEX</div>
+      </div>
+
+      <!-- Sara (Female) -->
+      <div class="character-wrap" id="wrap-sara">
+        <div class="mic-head"></div>
+        <div class="mic-stand"></div>
+        <canvas class="character-canvas" id="canvas-sara" width="64" height="100"></canvas>
+        <div class="character-name sara">SARA</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ── Controls ────────────────────────────────────────── -->
+  <footer id="controls">
+    <div id="topic-section">
+      <span id="topic-label">▶ TOPIC:</span>
+      <input
+        id="topic-input"
+        type="text"
+        placeholder="Send a topic to start or redirect the conversation..."
+        maxlength="200"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button class="btn btn-send" id="btn-send">SEND</button>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div id="current-topic-wrap">
+      <span id="current-topic-label">NOW DISCUSSING:</span>
+      <span id="current-topic-text">—</span>
+    </div>
+
+    <div class="ctrl-divider"></div>
+
+    <div class="stats-row">
+      <span>SPEAKER: <span class="val" id="stat-speaker">—</span></span>
+      <span>TURNS:   <span class="val" id="stat-turns">0</span></span>
+      <span id="conn-stat">OFFLINE</span>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

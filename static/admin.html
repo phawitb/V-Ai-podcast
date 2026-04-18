@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neural Waves — Admin</title>
+  <link rel="stylesheet" href="/static/admin.css">
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<div id="admin-app">
+
+  <!-- Header -->
+  <header id="admin-header">
+    <div class="logo">NEURAL<span>WAVES</span> <em>ADMIN</em></div>
+    <div class="header-right">
+      <a href="/" class="btn btn-sm btn-cyan">◀ BACK TO STUDIO</a>
+      <div id="save-status"></div>
+    </div>
+  </header>
+
+  <!-- Body -->
+  <div id="admin-body">
+
+    <!-- Sidebar nav -->
+    <nav id="admin-nav">
+      <button class="nav-btn active" data-section="llm">🤖 LLM</button>
+      <button class="nav-btn" data-section="voices">🎙 VOICES</button>
+      <button class="nav-btn" data-section="agents">👤 AGENTS</button>
+      <button class="nav-btn" data-section="show">📻 SHOW</button>
+      <button class="nav-btn" data-section="controls">⏯ CONTROLS</button>
+    </nav>
+
+    <!-- Sections -->
+    <main id="admin-main">
+
+      <!-- LLM -->
+      <section class="cfg-section active" id="section-llm">
+        <h2 class="section-title">LLM SETTINGS</h2>
+
+        <div class="field">
+          <label>MODEL</label>
+          <div class="input-row">
+            <select id="llm_model"></select>
+            <button class="btn btn-sm btn-dim" id="refresh-models">↻ REFRESH</button>
+          </div>
+          <p class="hint">Ollama model to use for both agents</p>
+        </div>
+
+        <div class="field">
+          <label>OLLAMA HOST</label>
+          <input type="text" id="llm_host" placeholder="http://localhost:11434">
+          <p class="hint">URL of your Ollama instance</p>
+        </div>
+      </section>
+
+      <!-- Voices -->
+      <section class="cfg-section" id="section-voices">
+        <h2 class="section-title">VOICE SETTINGS</h2>
+
+        <div class="field">
+          <label>PODCAST LANGUAGE</label>
+          <select id="podcast_language">
+            <option value="en">English</option>
+            <option value="th">Thai (ภาษาไทย)</option>
+          </select>
+          <p class="hint">Filters the voice list and instructs the LLM to respond in this language</p>
+        </div>
+
+        <div class="field">
+          <label>ALEX (MALE) VOICE</label>
+          <div class="input-row">
+            <select id="male_voice"></select>
+            <button class="btn btn-sm btn-alex" id="preview-alex">▶ PREVIEW</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>SARA (FEMALE) VOICE</label>
+          <div class="input-row">
+            <select id="female_voice"></select>
+            <button class="btn btn-sm btn-sara" id="preview-sara">▶ PREVIEW</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>PREVIEW TEXT</label>
+          <input type="text" id="preview_text"
+            value="Hey there! Welcome to Neural Waves, your AI-powered tech podcast.">
+        </div>
+      </section>
+
+      <!-- Agents -->
+      <section class="cfg-section" id="section-agents">
+        <h2 class="section-title">AGENT PERSONAS</h2>
+
+        <div class="agent-grid">
+          <div class="agent-card alex-card">
+            <div class="agent-card-title">HOST A</div>
+            <div class="field">
+              <label>NAME</label>
+              <input type="text" id="alex_name" placeholder="Alex">
+            </div>
+            <div class="field">
+              <label>SYSTEM PROMPT</label>
+              <textarea id="alex_system_prompt" rows="10"
+                placeholder="You are Alex..."></textarea>
+            </div>
+          </div>
+
+          <div class="agent-card sara-card">
+            <div class="agent-card-title">HOST B</div>
+            <div class="field">
+              <label>NAME</label>
+              <input type="text" id="sara_name" placeholder="Sara">
+            </div>
+            <div class="field">
+              <label>SYSTEM PROMPT</label>
+              <textarea id="sara_system_prompt" rows="10"
+                placeholder="You are Sara..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Show -->
+      <section class="cfg-section" id="section-show">
+        <h2 class="section-title">SHOW SETTINGS</h2>
+
+        <div class="field">
+          <label>DEFAULT STARTING TOPIC</label>
+          <textarea id="initial_topic" rows="3"
+            placeholder="the rise of AI agents and what autonomous AI systems mean for society">
+          </textarea>
+          <p class="hint">Shown to hosts when no topic has been sent yet</p>
+        </div>
+
+        <div class="field">
+          <label>BUBBLE MAX CHARACTERS</label>
+          <input type="number" id="bubble_max_chars" min="0" max="500" step="10" placeholder="160">
+          <p class="hint">Max chars shown in speech bubbles above hosts (0 = unlimited)</p>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="cfg-section" id="section-controls">
+        <h2 class="section-title">BROADCAST CONTROLS</h2>
+
+        <div class="field">
+          <label>CONNECTION</label>
+          <div id="ctrl-conn-badge" class="ctrl-conn-badge">OFFLINE</div>
+        </div>
+
+        <div class="ctrl-buttons">
+          <button class="btn btn-ctrl btn-pause-ctrl" id="ctrl-btn-pause">⏸ PAUSE</button>
+          <button class="btn btn-ctrl btn-restart-ctrl" id="ctrl-btn-restart">↺ RESTART</button>
+        </div>
+
+        <p class="hint" style="margin-top:16px">
+          PAUSE stops the current turn after the current sentence.<br>
+          RESTART wipes history and waits for a new topic.
+        </p>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer id="admin-footer">
+    <div class="footer-left">
+      <span id="footer-status">Loading settings…</span>
+    </div>
+    <div class="footer-right">
+      <button class="btn btn-reset" id="btn-reset">RESET DEFAULTS</button>
+      <button class="btn btn-save"  id="btn-save">SAVE &amp; APPLY</button>
+    </div>
+  </footer>
+
+</div>
+
+<script src="/static/admin.js"></script>
+</body>
+</html>
